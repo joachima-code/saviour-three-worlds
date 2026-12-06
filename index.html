@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Three Worlds">
+<meta name="theme-color" content="#1b0f33">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>Saviour of the Three Worlds</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>html,body{overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;background:#1b0f33;width:100%;height:100%;margin:0;padding:0;position:fixed;top:0;bottom:0;left:0;right:0;overflow:hidden}body{color:#fff;font-family:"Baloo 2",system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-sizing:border-box}input{-webkit-user-select:text;user-select:text}#game{touch-action:none;outline:none;width:100%;height:100%;display:block;position:fixed;top:0;bottom:0;left:0;right:0}#controls{touch-action:none;z-index:2;pointer-events:none;position:fixed;top:0;bottom:0;left:0;right:0}#ui{z-index:3;pointer-events:none;touch-action:none;position:fixed;top:0;bottom:0;left:0;right:0}#boot{z-index:50;background:radial-gradient(circle at 50% 40%,#3a2370,#1b0f33 70%);flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:opacity .5s;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#boot.gone{opacity:0;pointer-events:none}#boot b{color:#ffd84a;letter-spacing:.5px;text-align:center;text-shadow:0 3px #7a3c00,0 0 18px #ffc83c73;-webkit-text-stroke:2px #3a1d00;paint-order:stroke fill;padding:0 20px;font:800 clamp(26px,6vw,46px)/1 "Baloo 2",system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}#boot .bar{background:#2b1a0e;border:3px solid #120a05;border-radius:12px;width:min(320px,70vw);height:22px;overflow:hidden;box-shadow:0 4px #00000059}#boot .bar i{background:linear-gradient(#9cff6a,#3fbf1f);border-radius:8px;width:4%;height:100%;transition:width .25s;display:block;box-shadow:inset 0 3px #ffffff73}#boot small{color:#cdbdf0;min-height:20px;font:700 15px "Baloo 2",system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}#boot .star{width:46px;height:46px;animation:1.6s linear infinite bspin}@keyframes bspin{to{transform:rotate(360deg)}}</style>
+  <script type="module" crossorigin src="./assets/index-CxKGyxS3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BPT6EFf4.css">
+</head>
+<body>
+<canvas id="game" aria-label="Game"></canvas>
+<div id="controls"></div>
+<div id="ui"></div>
+<div id="boot" role="progressbar" aria-label="Loading">
+  <svg class="star" viewBox="0 0 50 50"><path d="M25 3l6.5 14 15 1.8-11 10.4 2.9 15L25 36.8 11.6 44.2l2.9-15-11-10.4 15-1.8z" fill="#ffd84a" stroke="#3a1d00" stroke-width="3" stroke-linejoin="round"/></svg>
+  <b>Saviour of the Three Worlds</b>
+  <div class="bar"><i id="bootbar"></i></div>
+  <small id="bootmsg">Loading…</small>
+</div>
+<script>
+/* Real progress: counts resources as they finish loading (scripts, fonts, models, audio) plus explicit
+   stage reports from main.js via window.__boot.set(frac,label). The UI calls __boot.done(). */
+(function(){
+  var bar=document.getElementById('bootbar'),msg=document.getElementById('bootmsg'),n=0,explicit=0,shown=0.04;
+  if(/cs/i.test(navigator.language||'')&&!/"lang":"en"/.test((function(){try{return localStorage.getItem('sotw6')||''}catch(e){return ''}})()))
+    {document.querySelector('#boot b').textContent='Zachránce tří světů';msg.textContent='Načítám…';}
+  function paint(){var auto=1-Math.exp(-n/10);var f=Math.max(explicit,auto*0.9);if(f>shown){shown=f;bar.style.width=(Math.min(1,f)*100).toFixed(1)+'%';}}
+  try{new PerformanceObserver(function(l){n+=l.getEntries().length;paint();}).observe({type:'resource',buffered:true});}catch(e){}
+  window.__boot={set:function(f,label){explicit=Math.max(explicit,f||0);if(label)msg.textContent=label;paint();},
+    done:function(){explicit=1;paint();var b=document.getElementById('boot');if(!b)return;setTimeout(function(){b.classList.add('gone');setTimeout(function(){b.remove()},600)},150);},
+    error:function(t){msg.textContent=t;msg.style.color='#ff9a9a';}};
+  window.addEventListener('error',function(e){if(document.getElementById('boot'))window.__boot.error('Error: '+(e.message||'load failed'));});
+  /* block pinch / double-tap zoom and page scroll on iOS */
+  document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
+  document.addEventListener('touchmove',function(e){if(!(e.target&&e.target.closest&&e.target.closest('.scrollable')))e.preventDefault()},{passive:false});
+  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+})();
+</script>
+</body>
+</html>
